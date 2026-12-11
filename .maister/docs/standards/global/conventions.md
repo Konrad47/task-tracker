@@ -28,3 +28,6 @@
 ## Security
 
 - **Established**: v1 identity is a stub (`DEV_USER_ID` / `x-user-id`). Do not treat it as production auth. CORS allowlist from `CORS_ORIGIN`.
+
+### Generated Files
+Change a generated file through its source and its generator (a lock file through the package manager, code through its schema, build output through the build), never by hand.
