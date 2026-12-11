@@ -1,3 +1,5 @@
+// Sentry must be initialized before any other module is imported.
+import './instrument';
 import { NestFactory } from '@nestjs/core';
 import { Logger } from 'nestjs-pino';
 import { AppModule } from './app.module';
@@ -15,7 +17,7 @@ async function bootstrap() {
   app.enableCors({
     origin: origins,
     credentials: true,
-    allowedHeaders: ['Content-Type', 'x-user-id'],
+    allowedHeaders: ['Content-Type', 'x-user-id', 'sentry-trace', 'baggage'],
   });
 
   const port = Number(process.env.PORT ?? 3001);

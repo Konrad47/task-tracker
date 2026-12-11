@@ -1,4 +1,5 @@
 import type { NextConfig } from 'next';
+import { withSentryConfig } from '@sentry/nextjs/config';
 import path from 'node:path';
 
 const nextConfig: NextConfig = {
@@ -7,4 +8,10 @@ const nextConfig: NextConfig = {
   transpilePackages: ['@task-tracker/shared'],
 };
 
-export default nextConfig;
+export default withSentryConfig(nextConfig, {
+  org: 'own-rxm',
+  project: 'task-tracker-frontend',
+  authToken: process.env.SENTRY_AUTH_TOKEN,
+  widenClientFileUpload: true,
+  silent: !process.env.CI,
+});

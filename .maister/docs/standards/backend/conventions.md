@@ -28,3 +28,4 @@
 
 - **Established**: `GET /api/health` pings MongoDB. Compose healthcheck uses this endpoint.
 - **Established**: API logs with `nestjs-pino` 4.x (Pino). Stay on 4.x with Nest 11. JSON to stdout when `NODE_ENV=production`; `pino-pretty` otherwise. `LOG_LEVEL` defaults to `info`. HTTP auto-logging skips `/api/health`. Redact `authorization` and `cookie` request headers. Task create/update/delete and not-found are logged in `TasksService`; list is not logged at info.
+- **Established**: Sentry starts in `src/instrument.ts`, imported first in `main.ts`; it loads the same env files as `ConfigModule` because it runs before it. `SentryModule` and the global `SentryGlobalFilter` report unhandled errors; `HttpException`s (400, 404) are not reported. Trace sampling is 1.0 outside production and 0.1 in production.

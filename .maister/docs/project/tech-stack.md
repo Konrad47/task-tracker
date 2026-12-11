@@ -22,6 +22,7 @@ Task Tracker is a pnpm monorepo. Versions below are from workspace manifests aft
 - shadcn-style primitives in `apps/web/src/components/ui/`.
 - TanStack Query ^5.102.
 - React Hook Form ^7.88 with `@hookform/resolvers` and Zod.
+- Error monitoring: `@sentry/nextjs` 11.26 (errors, tracing, logs, Session Replay); `withSentryConfig` in `next.config.ts` uploads source maps when `SENTRY_AUTH_TOKEN` is set at build time.
 
 ### Backend
 
@@ -29,6 +30,7 @@ Task Tracker is a pnpm monorepo. Versions below are from workspace manifests aft
 - `@nestjs/mongoose` ^12 and mongoose ^9.
 - Zod validation via `ZodValidationPipe` and `@task-tracker/shared`.
 - Logging: `nestjs-pino` ~4.5, `pino` ^10, `pino-http` ^11; `pino-pretty` as a devDependency. Root `.npmrc` hoists `@nestjs/*` so pnpm does not install duplicate `@nestjs/core`.
+- Error monitoring: `@sentry/nestjs` 11.26 (errors, tracing, Pino logs via `pinoIntegration`).
 
 ### Testing
 
@@ -73,8 +75,8 @@ Local Docker / local Node.
 ## Key Dependencies
 
 - `@task-tracker/shared` — Zod 3.25 schemas.
-- Web: Next 16, TanStack Query, RHF, Zod.
-- API: Nest 11, Mongoose 9, Zod, nestjs-pino.
+- Web: Next 16, TanStack Query, RHF, Zod, `@sentry/nextjs`.
+- API: Nest 11, Mongoose 9, Zod, nestjs-pino, `@sentry/nestjs`.
 
 ## Version Management
 

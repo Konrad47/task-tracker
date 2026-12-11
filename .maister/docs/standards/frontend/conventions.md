@@ -23,6 +23,10 @@
 - **Established**: ESLint uses Next core-web-vitals plus Prettier; specs also use Testing Library, jest-dom, and Vitest plugins.
 - **Out of scope**: Playwright/e2e; page/layout/providers wiring; UI primitives.
 
+## Observability
+
+- **Established**: Sentry is initialized in `src/instrumentation-client.ts` (browser), `src/sentry.server.config.ts` and `src/sentry.edge.config.ts` (loaded by `src/instrumentation.ts`); `src/app/global-error.tsx` reports render errors. Trace sampling is 1.0 in development and 0.1 in production; Replay records a tenth of sessions and every session with an error.
+
 ## Accessibility
 
 - **Recommended**: labeled form fields, filter buttons, loading/empty/error copy.

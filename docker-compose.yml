@@ -27,6 +27,9 @@ services:
       PORT: 3001
       DEV_USER_ID: ${DEV_USER_ID:-dev-user}
       CORS_ORIGIN: ${CORS_ORIGIN:-http://localhost:3000}
+      SENTRY_DSN: ${SENTRY_DSN:-}
+      SENTRY_ENVIRONMENT: ${SENTRY_ENVIRONMENT:-production}
+      SENTRY_RELEASE: ${SENTRY_RELEASE:-}
     ports:
       - '3001:3001'
     healthcheck:
@@ -49,6 +52,11 @@ services:
       args:
         NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:3001}
         NEXT_PUBLIC_DEV_USER_ID: ${NEXT_PUBLIC_DEV_USER_ID:-dev-user}
+        NEXT_PUBLIC_SENTRY_DSN: ${NEXT_PUBLIC_SENTRY_DSN:-}
+        SENTRY_RELEASE: ${SENTRY_RELEASE:-}
+      # Uploads source maps when SENTRY_AUTH_TOKEN is set; never stored in the image.
+      secrets:
+        - sentry_auth_token
     restart: unless-stopped
     depends_on:
       api:
@@ -60,3 +68,7 @@ services:
 
 volumes:
   mongo_data:
+
+secrets:
+  sentry_auth_token:
+    environment: SENTRY_AUTH_TOKEN

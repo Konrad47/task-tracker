@@ -37,7 +37,8 @@ Browser TanStack Query → `features/tasks/api.ts` (`api-client` fetch) → Nest
 
 ## External Integrations
 
-MongoDB only.
+- MongoDB.
+- Sentry (org `own-rxm`): projects `task-tracker-frontend` (web) and `task-tracker-server` (API). Each SDK is off when its DSN is unset. The browser sends `sentry-trace` and `baggage` headers to the API (allowed in its CORS config), so one trace covers both apps.
 
 ## Database Schema
 
@@ -45,7 +46,7 @@ Task: `title`, `description`, `status` (`todo` | `in_progress` | `done`), `userI
 
 ## Configuration
 
-`.env.example`: `MONGODB_URI`, `PORT`, `DEV_USER_ID`, `CORS_ORIGIN`, `NEXT_PUBLIC_API_URL`, `NEXT_PUBLIC_DEV_USER_ID`, `LOG_LEVEL` (optional `NODE_ENV` for JSON logs).
+`.env.example`: `MONGODB_URI`, `PORT`, `DEV_USER_ID`, `CORS_ORIGIN`, `NEXT_PUBLIC_API_URL`, `NEXT_PUBLIC_DEV_USER_ID`, `LOG_LEVEL` (optional `NODE_ENV` for JSON logs), and Sentry's `SENTRY_DSN` (API; `SENTRY_ENVIRONMENT` and `SENTRY_RELEASE` optional), `NEXT_PUBLIC_SENTRY_DSN` (web, inlined at build; `next dev` reads it from `apps/web/.env.local`) and `SENTRY_AUTH_TOKEN` (web build only, passed to Docker as a build secret).
 
 ## Deployment Architecture
 

@@ -16,3 +16,4 @@ packages/shared/dist
 mongo-data
 .cursor
 .maister/tasks
+agents-files
